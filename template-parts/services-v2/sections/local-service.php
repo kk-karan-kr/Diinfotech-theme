@@ -9,6 +9,7 @@ $eyebrow     = get_sub_field( 'eyebrow' );
 $heading     = get_sub_field( 'heading' );
 $description = get_sub_field( 'description' );
 $locations   = di_service_v2_rows( get_sub_field( 'locations' ) );
+$show_location_icons = '0' !== (string) get_sub_field( 'show_location_icons' );
 $image       = get_sub_field( 'image' );
 $cta         = get_sub_field( 'cta_button' );
 $background  = get_sub_field( 'background' );
@@ -33,9 +34,15 @@ if ( ! $eyebrow && ! $heading && ! $description && ! $locations && ! $image && e
 						<?php foreach ( $locations as $location ) : ?>
 							<?php $name = $location['name'] ?? ''; $link = $location['link'] ?? array(); if ( ! $name ) { continue; } ?>
 							<?php if ( ! empty( $link['url'] ) ) : ?>
-								<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ?? '_self' ); ?>"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><?php echo esc_html( $name ); ?></a>
+								<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ?? '_self' ); ?>">
+									<?php if ( $show_location_icons ) : ?><i class="fa-solid fa-location-dot" aria-hidden="true"></i><?php endif; ?>
+									<?php echo esc_html( $name ); ?>
+								</a>
 							<?php else : ?>
-								<span><i class="fa-solid fa-location-dot" aria-hidden="true"></i><?php echo esc_html( $name ); ?></span>
+								<span>
+									<?php if ( $show_location_icons ) : ?><i class="fa-solid fa-location-dot" aria-hidden="true"></i><?php endif; ?>
+									<?php echo esc_html( $name ); ?>
+								</span>
 							<?php endif; ?>
 						<?php endforeach; ?>
 					</div>
@@ -48,7 +55,7 @@ if ( ! $eyebrow && ! $heading && ! $description && ! $locations && ! $image && e
 				<?php else : ?>
 					<div class="service-v2-local-map" aria-hidden="true">
 						<span class="service-v2-local-map__ring service-v2-local-map__ring--one"></span><span class="service-v2-local-map__ring service-v2-local-map__ring--two"></span>
-						<span class="service-v2-local-map__pin"><i class="fa-solid fa-location-dot"></i></span>
+						<span class="service-v2-local-map__pin"><?php if ( $show_location_icons ) : ?><i class="fa-solid fa-location-dot"></i><?php endif; ?></span>
 					</div>
 				<?php endif; ?>
 			</div>

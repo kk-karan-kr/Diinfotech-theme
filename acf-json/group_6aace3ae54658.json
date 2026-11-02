@@ -2310,6 +2310,25 @@
                             ]
                         },
                         {
+                            "key": "field_v2_local_show_location_icons",
+                            "label": "Show Location Icons",
+                            "name": "show_location_icons",
+                            "type": "true_false",
+                            "instructions": "Turn off to hide the location pin icons in this section.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "Show",
+                            "ui_off_text": "Hide"
+                        },
+                        {
                             "key": "field_v2_local_image",
                             "label": "Section Image",
                             "name": "image",

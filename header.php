@@ -510,7 +510,7 @@
 
                                                                                         <div class="main_btn ">
                                                                                             <a class="bg_yellow"
-                                                                                                href="https://influencermarketing.solutions/"
+                                                                                                href="https://diinfotech.com/staging/services/influencer-marketing/"
                                                                                                 target="_blank"
                                                                                                 rel="noopener noreferrer">Discover
                                                                                                 More <i
@@ -618,9 +618,8 @@
 
 
                                                                                     <li>
-                                                                                        <a target="_blank"
-                                                                                            rel="noopener noreferrer"
-                                                                                            href="https://influencermarketing.solutions/">
+                                                                                        <a
+                                                                                            href="https://diinfotech.com/staging/services/influencer-marketing/">
                                                                                             Influencer Marketing
                                                                                             <div class="yellow_arrow">
                                                                                                 <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
@@ -1127,8 +1126,7 @@
                                                                                     </div>
                                                                                 </div>
                                                                                 <div class="tab-pane fade"
-                                                                                    id="v-pills-AI_SEO"
-                                                                                    role="tabpanel"
+                                                                                    id="v-pills-AI_SEO" role="tabpanel"
                                                                                     aria-labelledby="v-pills-AI_SEO-tab">
                                                                                     <div class="about_dropmenu">
                                                                                         <p>Improve your visibility in
@@ -1382,7 +1380,7 @@
 
                                                                                         <div class="main_btn ">
                                                                                             <a class="bg_yellow"
-                                                                                                href="https://influencermarketing.solutions/" target="_blank">Discover More <i
+                                                                                                href="https://diinfotech.com/staging/services/influencer-marketing/" target="_blank">Discover More <i
                                                                                                     class="fa-solid fa-arrow-right"></i></a>
                                                                                         </div>
                                                                                     </div>
@@ -1472,7 +1470,7 @@
                                                                             <div class="nav ">
                                                                                 <ul>
                                                                                     <!--  <li>
-                                                                                        <a target="_blank" href="https://influencermarketing.solutions/">
+                                                                                        <a target="_blank" href="https://diinfotech.com/staging/services/influencer-marketing/">
                                                                                             Influence Marketing
                                                                                             <div class="yellow_arrow">
 <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
