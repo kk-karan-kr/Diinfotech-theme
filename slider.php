@@ -38,6 +38,10 @@ foreach ( $di_infotech_slider_defaults['slides'] as $index => $default_slide ) {
         $slide['image_alt'] = '';
     }
 
+    if ( ! empty( $default_slide['optional'] ) && ( empty( $slide['title'] ) || empty( $desktop_image['url'] ) ) ) {
+        continue;
+    }
+
     $mobile_image = isset( $slide_content['mobile_image'] ) && is_array( $slide_content['mobile_image'] )
         ? $slide_content['mobile_image']
         : array();
@@ -99,29 +103,41 @@ $di_infotech_total_slides = count($di_infotech_slides);
                         <h1 class="di-hero-slider__page-title"><?php echo esc_html( $di_infotech_slider_page_title ); ?></h1>
                     <?php endif; ?>
 
-                    <h2 class="di-hero-slider__title">
-                        <?php echo wp_kses($slide['title'], array('br' => array())); ?>
-                    </h2>
+                    <?php if ( $slide['title'] ) : ?>
+                        <h2 class="di-hero-slider__title">
+                            <?php echo wp_kses($slide['title'], array('br' => array())); ?>
+                        </h2>
+                    <?php endif; ?>
 
-                    <p class="di-hero-slider__accent">
-                        <?php echo esc_html($slide['accent']); ?>
-                    </p>
+                    <?php if ( $slide['accent'] ) : ?>
+                        <p class="di-hero-slider__accent">
+                            <?php echo esc_html($slide['accent']); ?>
+                        </p>
+                    <?php endif; ?>
 
-                    <p class="di-hero-slider__description">
-                        <?php echo esc_html($slide['description']); ?>
-                    </p>
+                    <?php if ( $slide['description'] ) : ?>
+                        <p class="di-hero-slider__description">
+                            <?php echo esc_html($slide['description']); ?>
+                        </p>
+                    <?php endif; ?>
 
-                    <div class="di-hero-slider__actions">
-                        <a class="di-hero-slider__button di-hero-slider__button--primary"
-                            href="<?php echo esc_url($slide['primary_url']); ?>">
-                            <?php echo esc_html($slide['primary_text']); ?>
-                        </a>
+                    <?php if ( ( $slide['primary_text'] && $slide['primary_url'] ) || ( $slide['secondary_text'] && $slide['secondary_url'] ) ) : ?>
+                        <div class="di-hero-slider__actions">
+                            <?php if ( $slide['primary_text'] && $slide['primary_url'] ) : ?>
+                                <a class="di-hero-slider__button di-hero-slider__button--primary"
+                                    href="<?php echo esc_url($slide['primary_url']); ?>">
+                                    <?php echo esc_html($slide['primary_text']); ?>
+                                </a>
+                            <?php endif; ?>
 
-                        <a class="di-hero-slider__button di-hero-slider__button--secondary"
-                            href="<?php echo esc_url($slide['secondary_url']); ?>">
-                            <?php echo esc_html($slide['secondary_text']); ?>
-                        </a>
-                    </div>
+                            <?php if ( $slide['secondary_text'] && $slide['secondary_url'] ) : ?>
+                                <a class="di-hero-slider__button di-hero-slider__button--secondary"
+                                    href="<?php echo esc_url($slide['secondary_url']); ?>">
+                                    <?php echo esc_html($slide['secondary_text']); ?>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </article>
         <?php endforeach; ?>

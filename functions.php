@@ -146,6 +146,11 @@ function di_infotech_asset_version( $relative_path ) {
 }
 
 function di_infotech_scripts() {
+	if (is_front_page()) {
+		wp_enqueue_style('di-home-video-stories', get_template_directory_uri().'/assets/css/home-video-testimonials.css', array('di-infotech-style'), di_infotech_asset_version('/assets/css/home-video-testimonials.css'));
+		wp_enqueue_script('di-home-video-stories', get_template_directory_uri().'/assets/js/home-video-testimonials.js', array(), di_infotech_asset_version('/assets/js/home-video-testimonials.js'), true);
+		wp_script_add_data('di-home-video-stories', 'strategy', 'defer');
+	}
 	wp_enqueue_style( 'di-infotech-bootstrap', get_template_directory_uri() . '/assets/css/bootstrap-min.css', array(), di_infotech_asset_version( '/assets/css/bootstrap-min.css' ) );
 	if ( ! empty( $GLOBALS['di_theme_owl'] ) ) wp_enqueue_style( 'di-infotech-owl-carousel', get_template_directory_uri() . '/assets/css/owl-carousel-min.css', array(), di_infotech_asset_version( '/assets/css/owl-carousel-min.css' ) );
 	wp_enqueue_style( 'di-infotech-font-awesome', get_template_directory_uri() . '/assets/css/fontawesome-local.css', array(), di_infotech_asset_version( '/assets/css/fontawesome-local.css' ) );
@@ -400,6 +405,7 @@ add_action( 'wp_head', 'di_infotech_output_service_hreflang' );
 // Editor labels and required fields for the service templates.
 require_once get_template_directory() . '/inc/acf-service-editor.php';
 require_once get_template_directory() . '/inc/service-icons.php';
+require_once get_template_directory() . '/inc/home-video-testimonials.php';
 
 /** Allow the performance CTA to link to a form on the current page. */
 function di_infotech_performance_cta_field( $field ) {

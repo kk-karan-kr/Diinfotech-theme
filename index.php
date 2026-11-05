@@ -121,6 +121,7 @@ $di_infotech_lead_orbit_content  = di_infotech_home_content_merge(
     <?php endwhile; ?>
 <?php endif; ?>
 <!-- our work section end  -->
+<?php if (is_front_page()) { get_template_part('template-parts/home-video-testimonials'); } ?>
 
 <!-- Website Development CTA section start  -->
 <section class="home_service_cta home_service_cta_web margin_top">

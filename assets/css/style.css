@@ -1587,7 +1587,7 @@ section.lead_orbit_model .lead_orbit_card li p {
     line-height: 1.55;
 }
 
-section.lead_orbit_model .lead_orbit_card::after {
+/* section.lead_orbit_model .lead_orbit_card::after {
     display: block;
     content: "Founder-led call";
     margin-top: 26px;
@@ -1598,7 +1598,7 @@ section.lead_orbit_model .lead_orbit_card::after {
     font-family: 'NeueMontreal-Medium';
     font-size: 13px;
     text-align: center;
-}
+} */
 
 @media screen and (max-width: 991px) {
     section.lead_orbit_model .lead_orbit_card {

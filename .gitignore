@@ -1,14 +1,40 @@
+# Operating-system files
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# Local editor, agent and connection settings (may contain credentials)
 .agents/
 .codex/
-.git/
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Installed dependencies; keep manifests and lockfiles tracked
 node_modules/
 tools/browser/
 vendor/
+
+# Logs, archives and temporary files
 *.log
 *.zip
 *.map
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# Original recordings dropped in the theme root, not web delivery assets.
+# Keep optimized assets/video/** and poster images eligible for Git.
+/*.[mM][pP]4
+/*.[mM][oO][vV]
+/*.[wW][eE][bB][mM]
+/*.[mM]4[vV]
 
 # Local test and QA output
 /tests/
@@ -24,7 +50,14 @@ vendor/
 /tools/page-audit.*
 /tools/performance-smoke.*
 /tools/inspect-performance.*
+/tools/*-fixture.php
+/tools/*-preview-*.png
+/tools/*-preview-*.jpg
+/tools/*-preview-*.webp
 
 seo-services-delhi-preview.html
 seo-services-delhi-preview.php
 slider-preview.html
+
+# Do not ignore acf-json/, template-parts/, inc/, or optimized assets/.
+# Those files are needed when deploying the theme to staging/live.

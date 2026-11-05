@@ -98,6 +98,24 @@ function di_infotech_home_slider_defaults() {
 				'secondary_text' => 'Explore Social Media',
 				'secondary_url'  => home_url( '/services/social-media-marketing-agency-in-delhi/' ),
 			),
+			array(
+				'image'          => '',
+				'mobile_image'   => '',
+				'mobile_width'   => 0,
+				'mobile_height'  => 0,
+				'mobile_art'     => false,
+				'mobile_cutout'  => false,
+				'width'          => 1800,
+				'height'         => 656,
+				'title'          => '',
+				'accent'         => '',
+				'description'    => '',
+				'primary_text'   => '',
+				'primary_url'    => '',
+				'secondary_text' => '',
+				'secondary_url'  => '',
+				'optional'       => true,
+			),
 		),
 	);
 }
@@ -186,10 +204,11 @@ function di_infotech_register_home_content_fields() {
 		$slide_number = $index + 1;
 		$slide_key    = 'field_home_hero_slide_' . $slide_number . '_';
 		$title        = str_replace( '<br>', "\n", $slide['title'] );
+		$is_optional  = ! empty( $slide['optional'] );
 
 		$hero_fields[] = array(
 			'key'        => $slide_key . 'group',
-			'label'      => 'Slide ' . $slide_number,
+			'label'      => 'Slide ' . $slide_number . ( $is_optional ? ' (Optional)' : '' ),
 			'name'       => 'slide_' . $slide_number,
 			'type'       => 'group',
 			'layout'     => 'block',
@@ -201,7 +220,9 @@ function di_infotech_register_home_content_fields() {
 					'type'          => 'textarea',
 					'rows'          => 2,
 					'default_value' => $title,
-					'instructions'  => 'Use a new line to split the title across lines.',
+					'instructions'  => $is_optional
+						? 'Enter a title and select a desktop image to enable this slide. Use a new line to split the title.'
+						: 'Use a new line to split the title across lines.',
 				),
 				array(
 					'key'           => $slide_key . 'accent',
@@ -251,7 +272,9 @@ function di_infotech_register_home_content_fields() {
 					'label'         => 'Desktop Image',
 					'name'          => 'desktop_image',
 					'type'          => 'image',
-					'instructions'  => 'Optional. Leave empty to keep the current desktop image.',
+					'instructions'  => $is_optional
+						? 'Select a desktop image and enter a title to enable this slide.'
+						: 'Optional. Leave empty to keep the current desktop image.',
 					'return_format' => 'array',
 					'preview_size'  => 'medium',
 					'library'       => 'all',

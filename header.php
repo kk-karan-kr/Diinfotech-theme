@@ -510,8 +510,7 @@
 
                                                                                         <div class="main_btn ">
                                                                                             <a class="bg_yellow"
-                                                                                                href="https://diinfotech.com/staging/services/influencer-marketing/"
-                                                                                                target="_blank"
+                                                                                                href="<?php echo esc_url(home_url('/services/influencer-marketing/')); ?>"
                                                                                                 rel="noopener noreferrer">Discover
                                                                                                 More <i
                                                                                                     class="fa-solid fa-arrow-right"></i></a>
@@ -619,7 +618,7 @@
 
                                                                                     <li>
                                                                                         <a
-                                                                                            href="https://diinfotech.com/staging/services/influencer-marketing/">
+                                                                                            href="<?php echo esc_url(home_url('/services/influencer-marketing/')); ?>">
                                                                                             Influencer Marketing
                                                                                             <div class="yellow_arrow">
                                                                                                 <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
@@ -715,7 +714,7 @@
                                                                                     data-bs-target="#v-pills-eco_devlopment"
                                                                                     type="button" role="tab"
                                                                                     aria-controls="v-pills-eco_devlopment"
-                                                                                    aria-selected="true">Website
+                                                                                    aria-selected="true">Custom Website
                                                                                     Development
                                                                                     <div class="yellow_arrow">
                                                                                         <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
@@ -724,36 +723,38 @@
                                                                                             decoding="async">
                                                                                     </div>
                                                                                 </button>
-                                                                                <button class="nav-link"
-                                                                                    id="v-pills-wordpress_development-tab"
-                                                                                    data-bs-toggle="pill"
-                                                                                    data-bs-target="#v-pills-wordpress_development"
-                                                                                    type="button" role="tab"
-                                                                                    aria-controls="v-pills-wordpress_development"
-                                                                                    aria-selected="false">WordPress
-                                                                                    Development
-                                                                                    <div class="yellow_arrow">
-                                                                                        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
-                                                                                            alt="Diinfotech" width="150"
-                                                                                            height="149" loading="lazy"
-                                                                                            decoding="async">
-                                                                                    </div>
-                                                                                </button>
-                                                                                <button class="nav-link"
-                                                                                    id="v-pills-shopify_development-tab"
-                                                                                    data-bs-toggle="pill"
-                                                                                    data-bs-target="#v-pills-shopify_development"
-                                                                                    type="button" role="tab"
-                                                                                    aria-controls="v-pills-shopify_development"
-                                                                                    aria-selected="false">Shopify
-                                                                                    Development
-                                                                                    <div class="yellow_arrow">
-                                                                                        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
-                                                                                            alt="Diinfotech" width="150"
-                                                                                            height="149" loading="lazy"
-                                                                                            decoding="async">
-                                                                                    </div>
-                                                                                </button>
+                                                                                <?php /* Temporarily hidden menu item. */ if (false) : ?><button
+                                                                                        class="nav-link"
+                                                                                        id="v-pills-wordpress_development-tab"
+                                                                                        data-bs-toggle="pill"
+                                                                                        data-bs-target="#v-pills-wordpress_development"
+                                                                                        type="button" role="tab"
+                                                                                        aria-controls="v-pills-wordpress_development"
+                                                                                        aria-selected="false">WordPress
+                                                                                        Development
+                                                                                        <div class="yellow_arrow">
+                                                                                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
+                                                                                                alt="Diinfotech" width="150"
+                                                                                                height="149" loading="lazy"
+                                                                                                decoding="async">
+                                                                                        </div>
+                                                                                    </button><?php endif; ?>
+                                                                                <?php /* Temporarily hidden menu item. */ if (false) : ?><button
+                                                                                        class="nav-link"
+                                                                                        id="v-pills-shopify_development-tab"
+                                                                                        data-bs-toggle="pill"
+                                                                                        data-bs-target="#v-pills-shopify_development"
+                                                                                        type="button" role="tab"
+                                                                                        aria-controls="v-pills-shopify_development"
+                                                                                        aria-selected="false">Shopify
+                                                                                        Development
+                                                                                        <div class="yellow_arrow">
+                                                                                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
+                                                                                                alt="Diinfotech" width="150"
+                                                                                                height="149" loading="lazy"
+                                                                                                decoding="async">
+                                                                                        </div>
+                                                                                    </button><?php endif; ?>
                                                                                 <!-- Ecommerce and UI/UX design temporarily disabled.
                                                                                 <button class="nav-link"
                                                                                     id="v-pills-web_devlopment-tab"
@@ -930,7 +931,8 @@
                                                                                 <ul>
                                                                                     <li>
                                                                                         <a
-                                                                                            href="<?php echo get_home_url(); ?>/services/website-development-company-in-india/">Website
+                                                                                            href="<?php echo get_home_url(); ?>/services/website-development-company-in-india/">Custom
+                                                                                            Website
                                                                                             Development
                                                                                             <div class="yellow_arrow">
                                                                                                 <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
@@ -942,34 +944,36 @@
                                                                                             </div>
                                                                                         </a>
                                                                                     </li>
-                                                                                    <li>
-                                                                                        <a
-                                                                                            href="<?php echo get_home_url(); ?>/services/wordpress-development-company-in-india/">
-                                                                                            WordPress Development
-                                                                                            <div class="yellow_arrow">
-                                                                                                <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
-                                                                                                    alt="Diinfotech"
-                                                                                                    width="150"
-                                                                                                    height="149"
-                                                                                                    loading="lazy"
-                                                                                                    decoding="async">
-                                                                                            </div>
-                                                                                        </a>
-                                                                                    </li>
-                                                                                    <li>
-                                                                                        <a
-                                                                                            href="<?php echo get_home_url(); ?>/services/shopify-development-company-in-india/">
-                                                                                            Shopify Development
-                                                                                            <div class="yellow_arrow">
-                                                                                                <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
-                                                                                                    alt="Diinfotech"
-                                                                                                    width="150"
-                                                                                                    height="149"
-                                                                                                    loading="lazy"
-                                                                                                    decoding="async">
-                                                                                            </div>
-                                                                                        </a>
-                                                                                    </li>
+                                                                                    <?php /* Temporarily hidden menu item. */ if (false) : ?>
+                                                                                        <li>
+                                                                                            <a
+                                                                                                href="<?php echo get_home_url(); ?>/services/wordpress-development-company-in-india/">
+                                                                                                WordPress Development
+                                                                                                <div class="yellow_arrow">
+                                                                                                    <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
+                                                                                                        alt="Diinfotech"
+                                                                                                        width="150"
+                                                                                                        height="149"
+                                                                                                        loading="lazy"
+                                                                                                        decoding="async">
+                                                                                                </div>
+                                                                                            </a>
+                                                                                        </li><?php endif; ?>
+                                                                                    <?php /* Temporarily hidden menu item. */ if (false) : ?>
+                                                                                        <li>
+                                                                                            <a
+                                                                                                href="<?php echo get_home_url(); ?>/services/shopify-development-company-in-india/">
+                                                                                                Shopify Development
+                                                                                                <div class="yellow_arrow">
+                                                                                                    <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
+                                                                                                        alt="Diinfotech"
+                                                                                                        width="150"
+                                                                                                        height="149"
+                                                                                                        loading="lazy"
+                                                                                                        decoding="async">
+                                                                                                </div>
+                                                                                            </a>
+                                                                                        </li><?php endif; ?>
                                                                                     <!-- Ecommerce Website temporarily disabled.
                                                                                     <li>
                                                                                         <a
@@ -1380,7 +1384,7 @@
 
                                                                                         <div class="main_btn ">
                                                                                             <a class="bg_yellow"
-                                                                                                href="https://diinfotech.com/staging/services/influencer-marketing/" target="_blank">Discover More <i
+                                                                                                href="<?php echo esc_url(home_url('/services/influencer-marketing/')); ?>">Discover More <i
                                                                                                     class="fa-solid fa-arrow-right"></i></a>
                                                                                         </div>
                                                                                     </div>
@@ -1470,7 +1474,7 @@
                                                                             <div class="nav ">
                                                                                 <ul>
                                                                                     <!--  <li>
-                                                                                        <a target="_blank" href="https://diinfotech.com/staging/services/influencer-marketing/">
+                                                                                        <a href="<?php echo esc_url(home_url('/services/influencer-marketing/')); ?>">
                                                                                             Influence Marketing
                                                                                             <div class="yellow_arrow">
 <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
