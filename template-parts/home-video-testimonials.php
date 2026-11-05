@@ -15,7 +15,7 @@ $intro = function_exists('get_field') ? get_field('home_video_intro', 'option') 
       <?php foreach ($stories as $index=>$story) : if (empty($story['video'])) { continue; } $title = $story['name'] ?: 'Client story '.($index+1); ?>
       <article class="home-video-story">
         <div class="home-video-story__media">
-          <video preload="none" playsinline controls data-story-video data-src="<?php echo esc_url($story['video']); ?>" aria-label="<?php echo esc_attr($title); ?>">
+          <video preload="none" playsinline controls data-no-lazy="1" data-skip-lazy="1" data-story-video data-src="<?php echo esc_url($story['video']); ?>" aria-label="<?php echo esc_attr($title); ?>">
             <?php if (!empty($story['captions'])) : ?><track kind="captions" src="<?php echo esc_url($story['captions']); ?>" srclang="<?php echo esc_attr($story['language'] ?: 'en'); ?>" label="Captions" default><?php endif; ?>
           </video>
           <button class="home-video-story__play" type="button" aria-label="<?php echo esc_attr('Play '.$title); ?>">
