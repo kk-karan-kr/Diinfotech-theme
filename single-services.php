@@ -551,7 +551,7 @@ if (
                                     </div>
                                     <div class="circle_arrow">
 
-                                    									<a href="https://diinfotech.com/services/seo-company-in-india/" target=""><i class="fa-solid fa-arrow-right"> </i></a>
+                                        <a href="<?php echo esc_url( home_url( '/services/seo-company-in-delhi/' ) ); ?>"><i class="fa-solid fa-arrow-right"> </i></a>
 				
                                   
 				

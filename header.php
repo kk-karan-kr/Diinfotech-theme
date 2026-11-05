@@ -811,7 +811,7 @@
 
                                                                                         <div class="main_btn ">
                                                                                             <a class="bg_yellow"
-                                                                                                href="<?php echo get_home_url(); ?>/services/website-development-company-in-india/">Discover
+                                                                                                href="<?php echo get_home_url(); ?>/services/website-development-company-in-delhi/">Discover
                                                                                                 More <i
                                                                                                     class="fa-solid fa-arrow-right"></i></a>
                                                                                         </div>
@@ -931,7 +931,7 @@
                                                                                 <ul>
                                                                                     <li>
                                                                                         <a
-                                                                                            href="<?php echo get_home_url(); ?>/services/website-development-company-in-india/">Custom
+                                                                                            href="<?php echo get_home_url(); ?>/services/website-development-company-in-delhi/">Custom
                                                                                             Website
                                                                                             Development
                                                                                             <div class="yellow_arrow">
@@ -1123,7 +1123,7 @@
 
                                                                                         <div class="main_btn ">
                                                                                             <a class="bg_yellow"
-                                                                                                href="<?php echo get_home_url(); ?>/services/seo-company-in-india/">Discover
+                                                                                                href="<?php echo get_home_url(); ?>/services/seo-company-in-delhi/">Discover
                                                                                                 More <i
                                                                                                     class="fa-solid fa-arrow-right"></i></a>
                                                                                         </div>
@@ -1215,7 +1215,7 @@
                                                                                 <ul>
                                                                                     <li>
                                                                                         <a
-                                                                                            href="<?php echo get_home_url(); ?>/services/seo-company-in-india/">
+                                                                                            href="<?php echo get_home_url(); ?>/services/seo-company-in-delhi/">
                                                                                             SEO Services
                                                                                             <div class="yellow_arrow">
                                                                                                 <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"

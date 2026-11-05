@@ -383,12 +383,12 @@ function di_infotech_output_service_hreflang() {
 	}
 
 	$slug = get_post_field( 'post_name', get_queried_object_id() );
-	if ( ! in_array( $slug, array( 'seo-services-in-usa', 'seo-company-in-india' ), true ) ) {
+	if ( ! in_array( $slug, array( 'seo-services-in-usa', 'seo-company-in-delhi' ), true ) ) {
 		return;
 	}
 
 	$usa_url   = home_url( '/services/seo-services-in-usa/' );
-	$india_url = home_url( '/services/seo-company-in-india/' );
+	$india_url = home_url( '/services/seo-company-in-delhi/' );
 	$links     = array(
 		'en-us'     => $usa_url,
 		'en-in'     => $india_url,

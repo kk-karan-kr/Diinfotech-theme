@@ -45,7 +45,7 @@ function di_infotech_home_slider_defaults() {
 				'primary_text'   => 'Start a Project',
 				'primary_url'    => home_url( '/contact/' ),
 				'secondary_text' => 'Explore Web Development',
-				'secondary_url'  => home_url( '/services/website-development-company-in-india/' ),
+				'secondary_url'  => home_url( '/services/website-development-company-in-delhi/' ),
 			),
 			array(
 				'image'          => $images . 'seo-services-desktop.jpeg',
@@ -62,7 +62,7 @@ function di_infotech_home_slider_defaults() {
 				'primary_text'   => 'Get SEO Help',
 				'primary_url'    => home_url( '/contact/' ),
 				'secondary_text' => 'See SEO Services',
-				'secondary_url'  => home_url( '/services/seo-company-in-india/' ),
+				'secondary_url'  => home_url( '/services/seo-company-in-delhi/' ),
 			),
 			array(
 				'image'          => $images . 'performance-marketing-desktop.jpeg',

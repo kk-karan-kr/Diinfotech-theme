@@ -98,13 +98,13 @@
                                                                         );
                                                                     } elseif ('web development' === $footer_menu_name) {
                                                                         $footer_service_links = array(
-                                                                            array('title' => 'Website Development', 'url' => home_url('/services/website-development-company-in-india/')),
+                                                                            array('title' => 'Website Development', 'url' => home_url('/services/website-development-company-in-delhi/')),
                                                                             array('title' => 'WordPress Development', 'url' => home_url('/services/wordpress-development-company-in-india/')),
                                                                             array('title' => 'Shopify Development', 'url' => home_url('/services/shopify-development-company-in-india/')),
                                                                         );
                                                                     } elseif ('seo' === $footer_menu_name) {
                                                                         $footer_service_links = array(
-                                                                            array('title' => 'SEO Services', 'url' => home_url('/services/seo-company-in-india/')),
+                                                                            array('title' => 'SEO Services', 'url' => home_url('/services/seo-company-in-delhi/')),
                                                                             array('title' => 'AI SEO Services', 'url' => home_url('/services/generative-engine-optimization/')),
                                                                         );
                                                                     }

@@ -134,7 +134,7 @@ $di_infotech_lead_orbit_content  = di_infotech_home_content_merge(
                     companies.</p>
             </div>
             <div class="home_service_cta_action">
-                <a href="<?php echo esc_url(home_url('/services/website-development-company-in-india/')); ?>">Explore
+                <a href="<?php echo esc_url(home_url('/services/website-development-company-in-delhi/')); ?>">Explore
                     Website Development <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
