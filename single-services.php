@@ -73,6 +73,7 @@ if (
 <?php endif; ?>
 
 
+<?php if ( ! $di_embed_service_body ) { get_template_part( 'template-parts/services-v2/sections/influencer-showcase' ); } ?>
 <?php if ( have_rows( 'advertising_core_warp_section' ) ) : ?>
     <?php while ( have_rows( 'advertising_core_warp_section' ) ) : the_row(); ?>
         <?php if ( have_rows( 'advertising_nav_section' ) ) : ?>

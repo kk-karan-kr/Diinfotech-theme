@@ -406,6 +406,8 @@ add_action( 'wp_head', 'di_infotech_output_service_hreflang' );
 require_once get_template_directory() . '/inc/acf-service-editor.php';
 require_once get_template_directory() . '/inc/service-icons.php';
 require_once get_template_directory() . '/inc/home-video-testimonials.php';
+require_once get_template_directory() . '/inc/influencer-showcase.php';
+require_once get_template_directory() . '/inc/wordpress-service.php';
 
 /** Allow the performance CTA to link to a form on the current page. */
 function di_infotech_performance_cta_field( $field ) {

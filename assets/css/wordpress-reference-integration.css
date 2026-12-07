@@ -1,0 +1,110 @@
+/* Integration rules are intentionally confined to the reference page. */
+#root{display:block;position:relative;isolation:isolate;transform:translateZ(0);height:calc(100svh - var(--di-header-height,80px));min-height:580px;font:400 16px/1.5 Inter,Arial,sans-serif;background:#f4f8fd;color:#212529;overflow:hidden}
+#root>div.h-screen{height:100%}#root .fixed{position:absolute}#root section>div{min-height:100%;height:auto}#root h1,#root h2,#root h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.025em;color:#212529}#root h1{font-size:3rem!important;line-height:.98!important}#root h2{font-size:2.25rem!important;line-height:1!important}#root p{font-family:Inter,Arial,sans-serif}#root a{color:inherit;text-decoration:none}#root .text-white{color:#fff}#root .overflow-y-auto{overflow-y:auto;overscroll-behavior:auto}#root .di-extra-stage{padding-top:64px;padding-bottom:96px}#root .di-faq-grid{align-items:start}#root summary{display:flex;gap:16px;cursor:pointer;font-weight:600;font-size:16px;line-height:1.5}#root summary:after{content:'+';margin-left:auto;color:#356eea;font-size:24px;line-height:1}#root details[open] summary:after{content:'\2212'}#root .di-review-card{display:flex;flex-direction:column;margin:0}#root .di-review-card blockquote{padding:0;border:0;margin:16px 0 24px;font-style:normal}#root .di-review-card figcaption{margin-top:auto;border-top:1px solid #21252926;padding-top:20px;display:flex;flex-direction:column;gap:4px;font-size:14px}#root .di-review-card figcaption>span{color:#64748b;font-size:12px}#root .di-quote-mark{font:64px/.8 'Space Grotesk',sans-serif}#root .di-review-controls{display:flex;align-items:center;justify-content:center;gap:16px;font:12px 'IBM Plex Mono',monospace}#root .di-review-controls button{border:2px solid #212529;border-radius:50%;width:40px;height:40px;background:#fcf315}#root .di-review-controls button:disabled{opacity:.3}#root button:focus-visible,#root a:focus-visible,#root summary:focus-visible{outline:3px solid #356eea;outline-offset:4px}#root button.group.rounded-full,#root button.group.inline-flex.rounded-full{background:#fcf315;color:#212529}
+@media(min-width:640px){#root h1{font-size:3.75rem!important}#root h2{font-size:3.75rem!important}}@media(min-width:1024px){#root h1{font-size:4.5rem!important}}@media(max-width:639px){#root{min-height:540px}#root .di-extra-stage{padding-top:40px}#root section>div{justify-content:flex-start}#root nav.fixed.right-4{right:6px}}
+@media(prefers-reduced-motion:reduce){#root *,#root *:before,#root *:after{animation:none!important;transition:none!important}}
+#root .di-video-review{overflow:hidden;margin:0}#root .di-video-review video{display:block;width:100%;height:260px;object-fit:cover;background:#212529}#root .di-video-review video:fullscreen{object-fit:contain;height:100%}#root .di-video-review figcaption{padding:16px;display:flex;flex-direction:column;gap:4px;font-size:14px}#root .di-video-review figcaption span{font-size:12px;color:#64748b}
+/* Tall stages must start at the top, never centre overflowing content above view. */
+#root section[aria-hidden]>div{height:auto!important;min-height:100%;justify-content:flex-start!important;padding-top:48px!important;padding-bottom:112px!important}
+#root section[aria-hidden]>div>*{flex-shrink:0}
+#root section[aria-hidden]{scroll-padding-top:32px;scrollbar-gutter:stable}
+#root p,#root li,#root a,#root button{letter-spacing:normal}
+#root .di-footer-link{position:absolute;right:28px;bottom:24px;z-index:40;background:#fcf315;color:#212529;border:2px solid #212529;border-radius:999px;padding:10px 18px;font:600 13px Inter,sans-serif;box-shadow:3px 3px 0 #212529}
+#di-wp-site-footer{scroll-margin-top:100px}
+@media(max-width:639px){#root section[aria-hidden]>div{padding-top:32px!important;padding-bottom:140px!important}#root .di-footer-link{bottom:76px;right:16px;font-size:12px}}
+.di-wordpress-page-shell{position:relative}
+.di-wp-quick-form{position:absolute;z-index:40;top:42%;right:clamp(68px,7vw,88px);width:min(280px,calc(34% - 24px));padding:16px;border:2px solid #212529;border-radius:20px;background:#fff;box-shadow:8px 8px 0 #212529;transform:translateY(-50%)}
+.di-wp-quick-form h2{margin:0;font:700 20px/1.15 'Space Grotesk',sans-serif;color:#212529}
+.di-wp-quick-form>p{margin:6px 0 12px;font:400 12px/1.45 Inter,Arial,sans-serif;color:#64748b}
+.di-wp-quick-form .wpcf7-form{margin:0}
+.di-wp-quick-form .service-v2-cf7-form{display:grid;gap:6px}
+.di-wp-quick-form .service-v2-cf7-form .service-v2-cf7-field{display:grid;gap:3px}
+.di-wp-quick-form .service-v2-cf7-form .service-v2-cf7-field>p,
+.di-wp-quick-form .service-v2-cf7-form .service-v2-cf7-submit>p{margin:0!important}
+.di-wp-quick-form .service-v2-cf7-form label{font:600 11px/1.3 Inter,Arial,sans-serif;color:#212529}
+.di-wp-quick-form .service-v2-cf7-form .wpcf7-form-control:not(.wpcf7-submit){display:block;box-sizing:border-box;width:100%;height:36px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font:400 13px/1.3 Inter,Arial,sans-serif;color:#212529}
+.di-wp-quick-form .service-v2-cf7-form .wpcf7-form-control:not(.wpcf7-submit):focus{border-color:#356eea;outline:2px solid #356eea33}
+.di-wp-quick-form .service-v2-cf7-form .wpcf7-submit{width:100%;min-height:38px;padding:8px 14px;border:0;border-radius:999px;background:#212529;color:#fff;font:600 13px/1.3 Inter,Arial,sans-serif;cursor:pointer}
+.di-wp-quick-form .service-v2-cf7-form .wpcf7-submit:hover{background:#356eea}
+.di-wp-quick-form .wpcf7-not-valid-tip{font-size:10px;line-height:1.3}
+.di-wp-quick-form .wpcf7 form .wpcf7-response-output{margin:8px 0 0;padding:7px 9px;border-width:1px;border-radius:7px;font-size:10px;line-height:1.35}
+.di-wp-quick-form .wpcf7-spinner{display:block;margin:5px auto 0}
+.di-wp-quick-form[hidden]{display:none!important}
+@media(max-width:1099px){.di-wp-quick-form{display:none}}
+#root .di-written-carousel{width:100%;max-width:960px;margin-left:auto!important;margin-right:auto!important}#root .di-written-carousel .di-review-card{padding:32px!important;box-shadow:7px 7px 0 #212529}#root .di-written-carousel blockquote{font-size:18px;line-height:1.75}#root .di-written-carousel figcaption{border-top:2px solid #2125291a}#root .di-written-carousel .di-review-card{animation:di-written-review-in .3s ease-out}@keyframes di-written-review-in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}@media(max-width:639px){#root .di-written-carousel .di-review-card{padding:22px!important}#root .di-written-carousel blockquote{font-size:16px}}
+/* The enquiry form belongs to the hero grid, not a viewport-positioned overlay. */
+#root section[aria-hidden]>.di-hero-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(300px,360px);align-content:start;align-items:start;column-gap:48px;row-gap:40px}
+#root .di-hero-copy{min-width:0;grid-column:1;grid-row:1}
+#root .di-hero-form-slot{grid-column:2;grid-row:1;width:100%;align-self:start}
+#root .di-hero-proof{grid-column:1/-1;grid-row:2;margin-top:0!important}
+#root .di-wp-quick-form{display:block;position:static;transform:none;width:100%;max-width:none;margin:0!important;padding:24px!important;box-sizing:border-box;border:2px solid #212529;border-radius:20px;background:#fff;box-shadow:8px 8px 0 #212529}
+#root .di-wp-quick-form[hidden]{display:none!important}
+#root .di-wp-quick-form h2{font:700 26px/1.2 'Space Grotesk',sans-serif!important;margin:0!important;letter-spacing:-.02em}
+#root .di-wp-quick-form>p{margin:8px 0 20px!important;font:400 14px/1.5 Inter,sans-serif;color:#64748b}
+#root .di-wp-quick-form .service-v2-cf7-form{gap:12px}
+#root .di-wp-quick-form .service-v2-cf7-form label{font-size:12px;letter-spacing:0}
+#root .di-wp-quick-form .service-v2-cf7-form .wpcf7-form-control:not(.wpcf7-submit){height:44px;padding:10px 12px!important;font-size:14px}
+#root .di-wp-quick-form .service-v2-cf7-form .wpcf7-submit{min-height:46px;padding:10px 16px!important;font-size:14px}
+#root .di-wp-quick-form .wpcf7-spinner{margin:8px auto 0!important}
+@media(max-width:999px){#root section[aria-hidden]>.di-hero-layout{grid-template-columns:minmax(0,1fr);gap:32px}#root .di-hero-form-slot{grid-column:1;grid-row:2;max-width:560px}#root .di-hero-proof{grid-column:1;grid-row:3}#root .di-wp-quick-form{display:block}}
+@media(min-width:1000px) and (max-width:1199px){#root section[aria-hidden]>.di-hero-layout{column-gap:32px;grid-template-columns:minmax(0,1fr) 320px}#root .di-hero-copy h1{font-size:3.5rem!important}}
+/* Keep CF7 inputs visible despite the reference reset and global form styles. */
+#root .di-wp-quick-form .wpcf7-form-control-wrap{display:block;width:100%;margin-top:6px}
+#root .di-wp-quick-form input[type="text"],
+#root .di-wp-quick-form input[type="email"],
+#root .di-wp-quick-form input[type="tel"]{appearance:none;display:block!important;width:100%!important;min-width:0;min-height:48px;height:48px!important;border:1px solid #94a3b8!important;border-radius:9px!important;background:#f8fafc!important;color:#212529!important;padding:11px 14px!important;box-shadow:none;font:400 15px/1.4 Inter,Arial,sans-serif}
+#root .di-wp-quick-form input[type="text"]:focus,
+#root .di-wp-quick-form input[type="email"]:focus,
+#root .di-wp-quick-form input[type="tel"]:focus{border-color:#356eea!important;background:#fff!important;outline:3px solid #356eea26;outline-offset:1px}
+#root .di-wp-quick-form input.wpcf7-not-valid{border-color:#b91c1c!important}
+@media(min-width:1200px){#root section[aria-hidden]>.di-hero-layout{grid-template-columns:minmax(0,1fr) 440px;column-gap:40px}}
+@media(min-width:1000px) and (max-width:1199px){#root section[aria-hidden]>.di-hero-layout{grid-template-columns:minmax(0,1fr) 380px;column-gap:28px}#root .di-hero-copy h1{font-size:3rem!important}}
+#root .di-plan-prefix{margin-top:20px!important;font-size:12px;font-weight:600;opacity:.75}#root .di-plan-price{margin-top:6px!important}#root .di-plans-note{max-width:800px;margin:28px auto 0!important;text-align:center;font:400 14px/1.6 Inter,Arial,sans-serif;color:#526174}
+/* Touch layouts use document flow: no nested scroll traps or overlapping controls. */
+#root.di-compact{height:auto;min-height:0;overflow:clip;transform:none}
+#root .di-flow-stages{position:relative;background:#f4f8fd}
+#root .di-flow-section{position:relative;scroll-margin-top:100px;border-bottom:1px solid #dce4ef;overflow:visible}
+#root .di-flow-section>div{height:auto!important;min-height:0!important;padding:56px 28px!important;max-width:100%;justify-content:flex-start!important}
+#root .di-flow-section>div>*{min-width:0}
+#root.di-compact h1{font-size:clamp(36px,6.5vw,64px)!important;line-height:1.04!important;overflow-wrap:anywhere}
+#root.di-compact h2{font-size:clamp(30px,4.8vw,46px)!important;line-height:1.12!important;overflow-wrap:anywhere}
+#root.di-compact .di-wp-quick-form h2{font-size:26px!important}
+#root .di-flow-section>.di-hero-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:32px}
+#root.di-compact .di-hero-copy{grid-column:1;grid-row:1}
+#root.di-compact .di-hero-form-slot{grid-column:1;grid-row:2;max-width:640px;width:100%}
+#root.di-compact .di-hero-proof{grid-column:1;grid-row:3;width:100%;grid-template-columns:minmax(0,1fr)!important}
+#root.di-compact .di-hero-copy h1{min-height:2.1em}
+#root.di-compact .di-hero-proof .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#root.di-compact .di-wp-quick-form input[type="text"],#root.di-compact .di-wp-quick-form input[type="email"],#root.di-compact .di-wp-quick-form input[type="tel"]{font-size:16px!important}
+#root.di-compact .di-flow-section[data-di-section="Process"] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#root.di-compact .di-flow-section[data-di-section="Process"] .h-0\.5{display:none}
+#root.di-compact .di-flow-section[data-di-section="Numbers"] .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+#root.di-compact .di-flow-section[data-di-section="Numbers"] .whitespace-nowrap{white-space:normal;font-size:clamp(38px,6vw,64px);overflow:visible}
+#root.di-compact .di-flow-section[data-di-section="Project options"] .grid{grid-template-columns:minmax(0,1fr);max-width:680px;width:100%;margin-left:auto!important;margin-right:auto!important;gap:28px}
+#root.di-compact .di-flow-section[data-di-section="Project options"] .grid>div{transform:none!important}
+#root.di-compact .di-flow-section[data-di-section="Contact"] .relative.rounded-3xl{padding:32px!important;box-shadow:6px 6px 0 #212529}
+#root.di-compact .di-flow-section[data-di-section="Contact"]>div>svg{display:none}
+#root.di-compact button,#root.di-compact .di-review-controls button{min-height:44px}
+#root.di-compact .di-review-controls button{min-width:44px}
+#root.di-compact .di-plan-price{flex-wrap:wrap}
+#root.di-compact .di-written-carousel{min-width:0}
+@media(max-width:639px){
+ #root .di-flow-section>div{padding:40px 20px!important}
+ #root.di-compact .di-hero-proof .grid{grid-template-columns:minmax(0,1fr)}
+ #root.di-compact .di-flow-section[data-di-section="Process"] .grid{grid-template-columns:minmax(0,1fr)}
+ #root.di-compact .di-flow-section[data-di-section="Numbers"] .grid{gap:28px 16px}
+ #root.di-compact .di-flow-section[data-di-section="Numbers"] .border-l-4{padding-left:12px!important}
+ #root.di-compact .di-flow-section[data-di-section="Numbers"] .whitespace-nowrap{font-size:clamp(32px,8.8vw,48px);letter-spacing:-.05em}
+ #root.di-compact .di-wp-quick-form{padding:20px!important;box-shadow:5px 5px 0 #212529}
+ #root.di-compact .di-hero-copy>.flex{gap:16px}
+ #root.di-compact .di-flow-section[data-di-section="Contact"] .relative.rounded-3xl{padding:24px 18px!important}
+ #root.di-compact .di-flow-section[data-di-section="Contact"] button{padding:14px 24px!important;width:100%;justify-content:center}
+ #root.di-compact .di-written-carousel .di-review-card{padding:22px!important;box-shadow:4px 4px 0 #212529}
+}
+
+/* Fit full metric values inside their columns, including /100 and days. */
+#root .di-stat-cell{min-width:0;container-type:inline-size}
+#root .di-stat-value{display:flex;align-items:baseline;gap:.035em;overflow:visible!important;white-space:nowrap!important;font-size:clamp(32px,4vw,64px)!important;line-height:1.15;letter-spacing:-.045em}
+#root .di-stat-value>span{font-size:.65em;letter-spacing:-.035em;white-space:pre}
+@supports(font-size:1cqw){#root .di-stat-value{font-size:clamp(28px,28cqw,64px)!important}}
+#root .di-stat-cell>p{overflow-wrap:anywhere;line-height:1.5}

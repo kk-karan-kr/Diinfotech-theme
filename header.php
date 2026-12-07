@@ -723,7 +723,7 @@
                                                                                             decoding="async">
                                                                                     </div>
                                                                                 </button>
-                                                                                <?php /* Temporarily hidden menu item. */ if (false) : ?><button
+                                                                                <button
                                                                                         class="nav-link"
                                                                                         id="v-pills-wordpress_development-tab"
                                                                                         data-bs-toggle="pill"
@@ -738,7 +738,7 @@
                                                                                                 height="149" loading="lazy"
                                                                                                 decoding="async">
                                                                                         </div>
-                                                                                    </button><?php endif; ?>
+                                                                                    </button>
                                                                                 <?php /* Temporarily hidden menu item. */ if (false) : ?><button
                                                                                         class="nav-link"
                                                                                         id="v-pills-shopify_development-tab"
@@ -831,7 +831,7 @@
                                                                                         </p>
                                                                                         <div class="main_btn ">
                                                                                             <a class="bg_yellow"
-                                                                                                href="<?php echo get_home_url(); ?>/services/wordpress-development-company-in-india/">Discover
+                                                                                                href="<?php echo esc_url(home_url('/services/wordpress-development-company-in-delhi/')); ?>">Discover
                                                                                                 More <i
                                                                                                     class="fa-solid fa-arrow-right"></i></a>
                                                                                         </div>
@@ -944,10 +944,10 @@
                                                                                             </div>
                                                                                         </a>
                                                                                     </li>
-                                                                                    <?php /* Temporarily hidden menu item. */ if (false) : ?>
+
                                                                                         <li>
                                                                                             <a
-                                                                                                href="<?php echo get_home_url(); ?>/services/wordpress-development-company-in-india/">
+                                                                                                href="<?php echo esc_url(home_url('/services/wordpress-development-company-in-delhi/')); ?>">
                                                                                                 WordPress Development
                                                                                                 <div class="yellow_arrow">
                                                                                                     <img src="<?php echo get_template_directory_uri(); ?>/assets/img/yellow_arrow.png"
@@ -958,7 +958,7 @@
                                                                                                         decoding="async">
                                                                                                 </div>
                                                                                             </a>
-                                                                                        </li><?php endif; ?>
+                                                                                        </li>
                                                                                     <?php /* Temporarily hidden menu item. */ if (false) : ?>
                                                                                         <li>
                                                                                             <a

@@ -77,6 +77,7 @@ if ( ! function_exists( 'di_service_v2_rows' ) ) {
 	}
 }
 $service_v2_seo_rendered = false;
+$service_v2_influencer_rendered = false;
 $service_v2_templates = array(
 	'hero'               => 'hero',
 	'trusted_brands'     => 'trusted-brands',
@@ -109,6 +110,10 @@ $service_v2_templates = array(
 			if ( isset( $service_v2_templates[ $service_v2_layout ] ) ) {
 				get_template_part( 'template-parts/services-v2/sections/' . $service_v2_templates[ $service_v2_layout ] );
 			}
+			if ( 'hero' === $service_v2_layout && ! $service_v2_influencer_rendered ) {
+				get_template_part( 'template-parts/services-v2/sections/influencer-showcase' );
+				$service_v2_influencer_rendered = true;
+			}
 			?>
 		<?php endwhile; ?>
 	<?php elseif ( current_user_can( 'edit_post', get_the_ID() ) ) : ?>
@@ -116,5 +121,6 @@ $service_v2_templates = array(
 			<?php esc_html_e( 'Modular Layout V2 is selected, but no page sections have been added yet.', 'di-infotech' ); ?>
 		</div>
 	<?php endif; ?>
+	<?php if ( ! $service_v2_influencer_rendered ) { get_template_part( 'template-parts/services-v2/sections/influencer-showcase' ); } ?>
 	<?php if ( ! $service_v2_seo_rendered ) { get_template_part( 'template-parts/services-v2/sections/seo-content' ); } ?>
 </main>
