@@ -10,10 +10,14 @@ function di_wp_reference_service_defaults() {
         array('title'=>'Security & Maintenance','desc'=>'Plan updates, backups and compatibility checks around the needs of your website.','tags'=>'Updates, Backups, Ongoing care'),
     );
 }
+/** ACF repeaters can return false, a row count, or arrays of rows. */
+function di_wp_reference_rows($value) {
+    return is_array($value)?array_values(array_filter($value,'is_array')):array();
+}
 function di_wp_reference_config() {
     $services=get_field('di_wp_ref_services');
     if (!metadata_exists('post',get_the_ID(),'di_wp_ref_services')) $services=di_wp_reference_service_defaults();
-    $services=array_map(static function($row){return array('title'=>$row['title']??'','desc'=>$row['desc']??'','tags'=>array_values(array_filter(array_map('trim',explode(',', $row['tags']??'')))));},is_array($services)?$services:array());
+    $services=array_map(static function($row){return array('title'=>$row['title']??'','desc'=>$row['desc']??'','tags'=>array_values(array_filter(array_map('trim',explode(',', $row['tags']??'')))));},di_wp_reference_rows($services));
     $projects=array();
     $selection=metadata_exists('post',get_the_ID(),'di_wp_projects')?get_field('di_wp_projects'):array('Beetel','DFX Logistics','Siddharya Wellness','FIP');
     foreach(di_wp_service_projects() as $project){
@@ -35,8 +39,8 @@ function di_wp_reference_config() {
         $reviews[]=array('title'=>$title,'quote'=>$quote,'name'=>wp_strip_all_tags(get_option($prefix.'user_name','')),'role'=>wp_strip_all_tags(get_option($prefix.'user_designation','')));
     }
     if(metadata_exists('post',get_the_ID(),'di_wp_reviews')) $reviews=get_field('di_wp_reviews')?:array();
-    $reviews=array_values(array_filter((array)$reviews,static function($r){return !empty($r['quote'])&&!empty($r['name']);}));
-    return array('reviews'=>$reviews,'faqs'=>(array)di_wp_service_value('faqs'),'faqHeading'=>di_wp_service_value('faq_heading'),'contactUrl'=>home_url('/contact/'),'intro'=>di_wp_service_value('intro'),'ctaText'=>di_wp_service_value('cta_text'),'services'=>$services,'process'=>array_map(static function($r){return array('title'=>$r['title']??'','desc'=>$r['text']??'');},(array)di_wp_service_value('process')),'projects'=>$projects,'packages'=>$plans,'benefits'=>(array)di_wp_service_value('benefits'));
+    $reviews=array_values(array_filter(di_wp_reference_rows($reviews),static function($r){return !empty($r['quote'])&&!empty($r['name']);}));
+    return array('reviews'=>$reviews,'faqs'=>di_wp_reference_rows(di_wp_service_value('faqs')),'faqHeading'=>di_wp_service_value('faq_heading'),'contactUrl'=>home_url('/contact/'),'intro'=>di_wp_service_value('intro'),'ctaText'=>di_wp_service_value('cta_text'),'services'=>$services,'process'=>array_map(static function($r){return array('title'=>$r['title']??'','desc'=>$r['text']??'');},di_wp_reference_rows(di_wp_service_value('process'))),'projects'=>$projects,'packages'=>$plans,'benefits'=>di_wp_reference_rows(di_wp_service_value('benefits')));
 }
 add_action('acf/init',static function(){
     if(!function_exists('acf_add_local_field_group'))return;
@@ -67,8 +71,10 @@ function di_wp_reference_plan_defaults() {
 }
 function di_wp_reference_plans() {
     $rows=metadata_exists('post',get_the_ID(),'di_wp_pricing')?get_field('di_wp_pricing'):di_wp_reference_plan_defaults();
+    $rows=di_wp_reference_rows($rows);
+    if(!$rows)$rows=di_wp_reference_plan_defaults();
     $plans=array();
-    foreach((array)$rows as $i=>$row){
+    foreach($rows as $i=>$row){
         $plans[]=array_merge($row,array('period'=>'','highlight'=>1===$i,'features'=>array('Scope agreed before development','Responsive design review','A clear project handover')));
     }
     return $plans;

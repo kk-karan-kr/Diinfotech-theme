@@ -2,7 +2,8 @@
 /** Dedicated WordPress service content and editor. */
 if (!defined('ABSPATH')) { exit; }
 function di_wp_service_projects() {
-    $projects=(array)get_field('website_portfolio','option');
+    $value=function_exists('get_field')?get_field('website_portfolio','option'):array();
+    $projects=is_array($value)?array_values(array_filter($value,'is_array')):array();
     foreach(array(
         array('DFX Logistics','https://dfxlogistics.in/','DFX LOGO','dfx-logistics'),
         array('Siddharya Wellness','https://siddharyawellness.com/','siddharya-logo','siddharya-wellness'),
@@ -10,7 +11,10 @@ function di_wp_service_projects() {
     ) as $entry){
         if(in_array($entry[0],array_column($projects,'website_title'),true))continue;
         $screenshot='/assets/img/wordpress-projects/'.$entry[3].'.webp';
-        $dimensions=getimagesize(get_template_directory().$screenshot);
+        $image_path=get_template_directory().$screenshot;
+        if(!is_file($image_path)||!is_readable($image_path))continue;
+        $dimensions=getimagesize($image_path);
+        if(!$dimensions)continue;
         $projects[]=array('website_title'=>$entry[0],'website_url'=>$entry[1],'website_image'=>array('url'=>get_template_directory_uri().$screenshot,'width'=>$dimensions[0],'height'=>$dimensions[1]),'logo_only'=>false);
     }
     return $projects;
