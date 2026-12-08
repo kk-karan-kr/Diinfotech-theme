@@ -111,3 +111,14 @@
 @supports(font-size:1cqw){#root .di-stat-value{font-size:clamp(28px,28cqw,64px)!important}}
 #root .di-stat-cell>p{overflow-wrap:anywhere;line-height:1.5}
 #root div:has(>.di-stat-cell){row-gap:clamp(32px,5vh,64px)}
+
+/* Keep the CF7 hero submit visible over the page's scoped input reset. */
+#root .di-wp-quick-form .wpcf7-submit{
+ appearance:none;display:block;width:100%;min-height:48px;
+ padding:12px 20px!important;border:2px solid #212529;border-radius:999px;
+ background:#212529;color:#fff;font:600 15px/1.4 Inter,Arial,sans-serif;
+ text-align:center;cursor:pointer;transition:background .2s,color .2s;
+}
+#root .di-wp-quick-form .wpcf7-submit:hover{background:#fcf315;color:#212529}
+#root .di-wp-quick-form .wpcf7-submit:focus-visible{outline:3px solid #356eea;outline-offset:3px}
+#root .di-wp-quick-form .wpcf7-submit:disabled{opacity:.65;cursor:wait}
