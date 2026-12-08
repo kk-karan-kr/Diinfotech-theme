@@ -17,7 +17,17 @@ function di_wp_reference_rows($value) {
 function di_wp_reference_config() {
     $services=get_field('di_wp_ref_services');
     if (!metadata_exists('post',get_the_ID(),'di_wp_ref_services')) $services=di_wp_reference_service_defaults();
-    $services=array_map(static function($row){return array('title'=>$row['title']??'','desc'=>$row['desc']??'','tags'=>array_values(array_filter(array_map('trim',explode(',', $row['tags']??'')))));},di_wp_reference_rows($services));
+    $services=array_map(static function($row){return array('title'=>trim((string)($row['title']??'')),'desc'=>trim((string)($row['desc']??'')),'tags'=>array_values(array_filter(array_map('trim',explode(',', $row['tags']??'')))));},di_wp_reference_rows($services));
+    $services=array_values(array_filter($services,static function($row){return $row['title']!==''||$row['desc']!=='';}));
+    if (!$services) {
+        $services=array_map(static function($row){
+            return array(
+                'title'=>$row['title'],
+                'desc'=>$row['desc'],
+                'tags'=>array_values(array_filter(array_map('trim',explode(',',$row['tags'])))),
+            );
+        }, di_wp_reference_service_defaults());
+    }
     $projects=array();
     $selection=metadata_exists('post',get_the_ID(),'di_wp_projects')?get_field('di_wp_projects'):array('Beetel','DFX Logistics','Siddharya Wellness','FIP');
     foreach(di_wp_service_projects() as $project){
@@ -40,7 +50,10 @@ function di_wp_reference_config() {
     }
     if(metadata_exists('post',get_the_ID(),'di_wp_reviews')) $reviews=get_field('di_wp_reviews')?:array();
     $reviews=array_values(array_filter(di_wp_reference_rows($reviews),static function($r){return !empty($r['quote'])&&!empty($r['name']);}));
-    return array('reviews'=>$reviews,'faqs'=>di_wp_reference_rows(di_wp_service_value('faqs')),'faqHeading'=>di_wp_service_value('faq_heading'),'contactUrl'=>home_url('/contact/'),'intro'=>di_wp_service_value('intro'),'ctaText'=>di_wp_service_value('cta_text'),'services'=>$services,'process'=>array_map(static function($r){return array('title'=>$r['title']??'','desc'=>$r['text']??'');},di_wp_reference_rows(di_wp_service_value('process'))),'projects'=>$projects,'packages'=>$plans,'benefits'=>di_wp_reference_rows(di_wp_service_value('benefits')));
+    $process=array_map(static function($r){return array('title'=>trim((string)($r['title']??'')),'desc'=>trim((string)($r['text']??'')));},di_wp_reference_rows(di_wp_service_value('process')));
+    $process=array_values(array_filter($process,static function($row){return $row['title']!==''||$row['desc']!=='';}));
+    if (!$process) $process=array_map(static function($row){return array('title'=>$row['title'],'desc'=>$row['text']);},di_wp_service_defaults()['process']);
+    return array('reviews'=>$reviews,'faqs'=>di_wp_reference_rows(di_wp_service_value('faqs')),'faqHeading'=>di_wp_service_value('faq_heading'),'contactUrl'=>home_url('/contact/'),'intro'=>di_wp_service_value('intro'),'ctaText'=>di_wp_service_value('cta_text'),'services'=>$services,'process'=>$process,'projects'=>$projects,'packages'=>$plans,'benefits'=>di_wp_reference_rows(di_wp_service_value('benefits')));
 }
 add_action('acf/init',static function(){
     if(!function_exists('acf_add_local_field_group'))return;
