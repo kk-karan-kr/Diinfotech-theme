@@ -55,8 +55,8 @@ add_action('acf/init',static function(){
 // the global theme carousels, menu scripts or typography over the reference app.
 add_action('wp_enqueue_scripts',static function(){
     if(!is_page_template('page-wordpress-development.php'))return;
-    wp_enqueue_style('di-wordpress-reference',get_template_directory_uri().'/assets/css/wordpress-reference.css',array('di-wordpress-reference-fonts','di-infotech-style'),filemtime(get_template_directory().'/assets/css/wordpress-reference.css'));
-    wp_enqueue_script('di-wordpress-reference',get_template_directory_uri().'/assets/js/wordpress-reference.js',array(),filemtime(get_template_directory().'/assets/js/wordpress-reference.js'),true);
+    wp_enqueue_style('di-wordpress-reference',get_template_directory_uri().'/assets/css/wordpress-reference.css',array('di-wordpress-reference-fonts','di-infotech-style'),substr(md5_file(get_template_directory().'/assets/css/wordpress-reference.css'),0,12));
+    wp_enqueue_script('di-wordpress-reference',get_template_directory_uri().'/assets/js/wordpress-reference.js',array(),substr(md5_file(get_template_directory().'/assets/js/wordpress-reference.js'),0,12),true);
     wp_script_add_data('di-wordpress-reference','strategy','defer');
     if (function_exists('wpcf7_enqueue_scripts')) wpcf7_enqueue_scripts();
     if (function_exists('wpcf7_enqueue_styles')) wpcf7_enqueue_styles();
