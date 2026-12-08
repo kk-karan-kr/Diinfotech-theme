@@ -166,6 +166,7 @@ function di_infotech_scripts() {
 
 	if (
 		( is_singular( 'services' ) || is_page_template( 'single-our_servives.php' ) )
+		&& ! is_page_template( 'page-wordpress-development.php' )
 		&& function_exists( 'get_field' )
 		&& 'modular_v2' === get_field( 'service_layout_mode' )
 	) {

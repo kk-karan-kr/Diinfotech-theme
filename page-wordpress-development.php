@@ -1,7 +1,7 @@
 <?php
 /** Template Name: WordPress Development
  * Template Post Type: page, services
- * Uses the supplied wp-new.html build, isolated from global theme layout CSS.
+ * Extends the shared theme with the supplied WordPress page design.
  */
 if (!defined('ABSPATH')) exit;
 $config = di_wp_reference_config();
@@ -10,7 +10,9 @@ if (shortcode_exists('contact-form-7')) {
     $contact_forms = get_posts(array(
         'post_type'      => 'wpcf7_contact_form',
         'post_status'    => 'publish',
-        'posts_per_page' => -1,
+        'posts_per_page' => 1,
+        'title'         => 'Service page form',
+        'no_found_rows' => true,
         'fields'         => 'ids',
     ));
     foreach ($contact_forms as $contact_form_id) {

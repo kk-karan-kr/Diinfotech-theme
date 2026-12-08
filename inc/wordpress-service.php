@@ -1,6 +1,10 @@
 <?php
 /** Dedicated WordPress service content and editor. */
 if (!defined('ABSPATH')) { exit; }
+/** Collect existing definitions without registering competing editor panels. */
+function di_wp_collect_field_group($group) {
+    $GLOBALS['di_wp_field_groups'][$group['key']]=$group;
+}
 function di_wp_service_projects() {
     $value=function_exists('get_field')?get_field('website_portfolio','option'):array();
     $projects=is_array($value)?array_values(array_filter($value,'is_array')):array();
@@ -99,7 +103,8 @@ add_action('acf/init',static function(){
         if(!empty($project['website_title'])) { $choices[$project['website_title']]=$project['website_title']; }
     }
     $fields[]=array('key'=>'field_di_wp_projects','name'=>'di_wp_projects','label'=>'Featured websites (HTML: .wp-service__portfolio)','type'=>'select','multiple'=>1,'ui'=>1,'allow_null'=>1,'return_format'=>'value','choices'=>$choices,'default_value'=>array('Beetel','DFX Logistics','Siddharya Wellness','FIP'),'instructions'=>'Select featured websites. Projects in Portfolio Settings use their screenshots; additional featured brands use their Media Library logos until a matching project is added there. Clear the selection to hide this section.');
-    acf_add_local_field_group(array('key'=>'group_di_wordpress_service','title'=>'WordPress Development — Page Content','fields'=>$fields,'location'=>array(array(array('param'=>'page_template','operator'=>'==','value'=>'page-wordpress-development.php')))));
+    di_wp_collect_field_group(array('key'=>'group_di_wordpress_service','title'=>'WordPress Development — Page Content','fields'=>$fields,'location'=>array(array(array('param'=>'page_template','operator'=>'==','value'=>'page-wordpress-development.php')))));
 });
 
 require_once __DIR__.'/wordpress-reference.php';
+require_once __DIR__.'/wordpress-fields.php';
