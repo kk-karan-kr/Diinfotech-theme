@@ -14,6 +14,14 @@ function di_wp_reference_service_defaults() {
 function di_wp_reference_rows($value) {
     return is_array($value)?array_values(array_filter($value,'is_array')):array();
 }
+/** Existing website testimonials carried with the template for new installations. */
+function di_wp_reference_review_defaults() {
+    $quote='DI Infotech gave our textile brand a complete digital transformation. Their SEO expertise brought us top rankings, while the newly developed website improved conversions and credibility. Their results-focused approach, combined with timely execution, helped us capture more market share and boost profitability.';
+    return array(
+        array('title'=>'Built Our Ecommerce Brand with SEO & Website Excellence','quote'=>$quote,'name'=>'Naman Prakash','role'=>''),
+        array('title'=>'Revamped Our Textile Brand with Website & SEO Success','quote'=>$quote,'name'=>'Brijesh Rawat','role'=>''),
+    );
+}
 function di_wp_reference_config() {
     $services=get_field('di_wp_ref_services');
     if (!metadata_exists('post',get_the_ID(),'di_wp_ref_services')) $services=di_wp_reference_service_defaults();
@@ -48,12 +56,16 @@ function di_wp_reference_config() {
         if(!$quote||!preg_match('/website|web development|wordpress|ecommerce|e-commerce/i',$title.' '.$quote))continue;
         $reviews[]=array('title'=>$title,'quote'=>$quote,'name'=>wp_strip_all_tags(get_option($prefix.'user_name','')),'role'=>wp_strip_all_tags(get_option($prefix.'user_designation','')));
     }
-    if(metadata_exists('post',get_the_ID(),'di_wp_reviews')) $reviews=get_field('di_wp_reviews')?:array();
+    $custom_reviews=array_values(array_filter(di_wp_reference_rows(get_field('di_wp_reviews')),static function($r){return !empty($r['quote'])&&!empty($r['name']);}));
+    if($custom_reviews) $reviews=$custom_reviews;
     $reviews=array_values(array_filter(di_wp_reference_rows($reviews),static function($r){return !empty($r['quote'])&&!empty($r['name']);}));
+    if(!$reviews) $reviews=di_wp_reference_review_defaults();
+    $faqs=array_values(array_filter(di_wp_reference_rows(di_wp_service_value('faqs')),static function($r){return !empty($r['title'])&&!empty($r['text']);}));
+    if(!$faqs) $faqs=di_wp_service_defaults()['faqs'];
     $process=array_map(static function($r){return array('title'=>trim((string)($r['title']??'')),'desc'=>trim((string)($r['text']??'')));},di_wp_reference_rows(di_wp_service_value('process')));
     $process=array_values(array_filter($process,static function($row){return $row['title']!==''||$row['desc']!=='';}));
     if (!$process) $process=array_map(static function($row){return array('title'=>$row['title'],'desc'=>$row['text']);},di_wp_service_defaults()['process']);
-    return array('reviews'=>$reviews,'faqs'=>di_wp_reference_rows(di_wp_service_value('faqs')),'faqHeading'=>di_wp_service_value('faq_heading'),'contactUrl'=>home_url('/contact/'),'intro'=>di_wp_service_value('intro'),'ctaText'=>di_wp_service_value('cta_text'),'services'=>$services,'process'=>$process,'projects'=>$projects,'packages'=>$plans,'benefits'=>di_wp_reference_rows(di_wp_service_value('benefits')));
+    return array('reviews'=>$reviews,'faqs'=>$faqs,'faqHeading'=>di_wp_service_value('faq_heading')?:di_wp_service_defaults()['faq_heading'],'contactUrl'=>home_url('/contact/'),'intro'=>di_wp_service_value('intro'),'ctaText'=>di_wp_service_value('cta_text'),'services'=>$services,'process'=>$process,'projects'=>$projects,'packages'=>$plans,'benefits'=>di_wp_reference_rows(di_wp_service_value('benefits')));
 }
 add_action('acf/init',static function(){
     if(!function_exists('acf_add_local_field_group'))return;
